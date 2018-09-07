@@ -40,22 +40,25 @@ These are defined in Azure AD B2C Tenant Application Registration. Refer [this](
 
 2. Authorization Policies :
 These policies are defined with in an API to manage permission and authorizations within an Action methods.
-example :
-* services.AddAuthorization(options =>
-* {
-*  options.AddPolicy("todolistadmin", policyAdmin =>
-*  {
-*    policyAdmin.RequireClaim("role", "todolist.admin");
-*  });
-*  options.AddPolicy("todolistuser", policyUser =>
-*  {
-*   policyUser.RequireClaim("role", "todolist.user");
-*  });
-*  options.AddPolicy("todolist", policyUser =>
-*  {
-*   policyUser.RequireClaim("scope", "todolist");
-*  });
-* });
+
+**Example :**
+
+services.AddAuthorization(options =>
+{
+ options.AddPolicy("todolistadmin", policyAdmin =>
+ {
+   policyAdmin.RequireClaim("role", "todolist.admin");
+ });
+ options.AddPolicy("todolistuser", policyUser =>``
+ {
+  policyUser.RequireClaim("role", "todolist.user");
+ });
+ options.AddPolicy("todolist", policyUser =>
+ {
+  policyUser.RequireClaim("scope", "todolist");
+ });
+});
+
 These policies can be used with in actions within controller as follows
 [Authorize("todolistuser")]
 [HttpGet]
